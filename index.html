@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapcharger - Find & Reserve EV Charging Stations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <!-- Components will be injected and structured here -->
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">⚡</span> Zapcharger
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#stations">Find Stations</a></li>
+                <li><a href="#about">About</a></li>
+                <li><button class="primary-btn login-btn">Sign In</button></li>
+            </ul>
+        </nav>
+
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Charge Faster.<br>Wait Less.</h1>
+                <p>Locate nearby EV charging stations and reserve your slot in advance. No more waiting lines.</p>
+                <div class="search-bar">
+                    <input type="text" id="location-input" placeholder="Enter your location or destination...">
+                    <button id="search-btn" class="primary-btn">Find Stations</button>
+                </div>
+            </div>
+            <div class="hero-image-placeholder">
+                <div class="glow-effect"></div>
+                <!-- CSS drawing or 3D placeholder graphics for EV -->
+                <div class="ev-illustration">
+                    <div class="ev-car"></div>
+                    <div class="ev-plug">⚡</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stations" class="station-list-section">
+            <div class="section-header">
+                <h2>Nearby Charging Stations</h2>
+                <div class="filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Fast Charging</button>
+                    <button class="filter-btn">Available Now</button>
+                </div>
+            </div>
+            <div class="station-grid" id="station-container">
+                <!-- Station cards will be injected by app.js -->
+            </div>
+        </section>
+
+        <!-- Reservation Modal -->
+        <div id="reservation-modal" class="modal-backdrop hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-station-name">Station Name</h3>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-station-location" id="modal-station-location">Location details...</p>
+                    <div class="slot-selection">
+                        <h4>Select Time Slot</h4>
+                        <div class="time-slots" id="modal-time-slots">
+                            <!-- Time slots will be injected here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="confirm-reservation" class="primary-btn full-width" disabled>Confirm Reservation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/mockData.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
